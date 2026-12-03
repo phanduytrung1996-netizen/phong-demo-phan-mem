@@ -10,6 +10,75 @@
   const chip = (t, c) => '<span class="chip ' + c + '">' + t + '</span>';
   const msgBox = s => s.msg ? '<div class="msg' + (s.err ? ' err' : '') + '" role="status">' + esc(s.msg) + '</div>' : '';
 
+  /* ---------- Inline SVG Icons ---------- */
+  const ICON = {
+    spa: '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4 2.5 6 6.5 6.5C14.5 10 12.5 12 12 16c-.5-4-2.5-6-6.5-6.5C9.5 9 11.5 7 12 3z"/><path d="M5 19c2-1 4.5-1.5 7-1.5s5 .5 7 1.5"/></svg>',
+    'ban-hang': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    'truy-xuat': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>',
+    'nhan-su': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    'san-xuat': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>',
+    'phan-bon': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
+    'quan-an': '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>',
+    check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    share: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    arrow: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+    phone: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
+    shield: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    code: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    chat: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    reset: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'
+  };
+
+  /* ---------- Toast Helper ---------- */
+  let toastTimer = null;
+  function showToast(text) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+
+  function copyLink(hash, label) {
+    const url = location.origin + location.pathname + (hash ? '#' + hash : '');
+    const done = () => showToast('Đã sao chép link ' + label + ' — dán gửi Zalo/Facebook ngay!');
+    const fail = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (_) {
+        showToast('Link: ' + url);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  /* ---------- Theme Toggle ---------- */
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('tp_theme', next); } catch (_) {}
+      showToast(next === 'dark' ? 'Đã chuyển sang giao diện tối' : 'Đã chuyển sang giao diện sáng');
+    });
+  }
+
   /* ---------- Supabase Session & Client ---------- */
   const SESSION_KEY = 'trungphan_demo_session_id';
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,7 +116,7 @@
       })
     : null;
 
-  let syncState = sb ? 'ok' : 'err'; // 'ok' | 'syncing' | 'err'
+  let syncState = sb ? 'ok' : 'err';
   let syncText = sb ? 'Đã đồng bộ Supabase' : 'Chưa cấu hình Supabase';
 
   function setSync(state, text) {
@@ -69,14 +138,20 @@
 
   /* ---------- Industry definitions ---------- */
   const INDS = {
-    'spa': { name: 'Spa và dịch vụ', cls: 'i-spa', mark: 'S', blurb: 'Đặt lịch hẹn, theo dõi liệu trình, tính hoa hồng nhân viên.', tabs: [['lich', 'Lịch hẹn'], ['lt', 'Liệu trình'], ['dt', 'Doanh thu']] },
-    'ban-hang': { name: 'Bán hàng và kho', cls: 'i-shop', mark: 'B', blurb: 'Bán tại quầy, theo dõi đơn hàng, cảnh báo hàng sắp hết.', tabs: [['pos', 'Bán hàng'], ['don', 'Đơn hàng'], ['kho', 'Tồn kho']] },
-    'truy-xuat': { name: 'Truy xuất nguồn gốc', cls: 'i-trace', mark: 'T', blurb: 'Mã lô, mã QR, hành trình sản xuất và trang cho khách quét.', tabs: [['lo', 'Quản lý lô'], ['kh', 'Khách quét mã']] },
-    'nhan-su': { name: 'Nhân sự và hợp đồng', cls: 'i-hr', mark: 'N', blurb: 'Hồ sơ nhân viên, hợp đồng sắp hết hạn, việc cần xử lý.', tabs: [['ds', 'Danh sách'], ['vc', 'Việc cần xử lý']] },
-    'san-xuat': { name: 'Sản xuất và kho nguyên liệu', cls: 'i-prod', mark: 'X', blurb: 'Kho nguyên liệu, chạy mẻ phối trộn theo công thức, thành phẩm.', tabs: [['kho', 'Kho nguyên liệu'], ['tron', 'Phối trộn'], ['tp', 'Thành phẩm']] },
-    'phan-bon': { name: 'Tiệm phân bón và vật tư', cls: 'i-fert', mark: 'P', blurb: 'Bán hàng theo bao, ghi nợ theo mùa vụ, thu nợ và cảnh báo hàng sắp hết.', tabs: [['ban', 'Bán hàng'], ['no', 'Công nợ'], ['kho', 'Tồn kho']] },
-    'quan-an': { name: 'Quán ăn và cà phê', cls: 'i-cafe', mark: 'Q', blurb: 'Gọi món theo bàn, gửi bếp hoặc pha chế, thanh toán tiền mặt, QR hoặc ví.', tabs: [['goi', 'Gọi món'], ['bep', 'Bếp / Pha chế'], ['tt', 'Thanh toán']] }
+    'spa': { name: 'Spa và dịch vụ', cat: 'dich-vu', catLabel: 'Dịch vụ', cls: 'i-spa', mark: 'S', blurb: 'Đặt lịch hẹn, theo dõi liệu trình còn lại và tính hoa hồng kỹ thuật viên tự động.', tabs: [['lich', 'Lịch hẹn'], ['lt', 'Liệu trình'], ['dt', 'Doanh thu']] },
+    'ban-hang': { name: 'Bán hàng và kho', cat: 'ban-le', catLabel: 'Bán lẻ', cls: 'i-shop', mark: 'B', blurb: 'Bán nhanh tại quầy POS, theo dõi đơn trong ngày, trừ tồn và cảnh báo hàng sắp hết.', tabs: [['pos', 'Bán hàng'], ['don', 'Đơn hàng'], ['kho', 'Tồn kho']] },
+    'truy-xuat': { name: 'Truy xuất nguồn gốc', cat: 'san-xuat', catLabel: 'Truy xuất QR', cls: 'i-trace', mark: 'T', blurb: 'Quản lý mã lô, 6 bước hành trình sản xuất, mã QR dán bao và trang khách quét.', tabs: [['lo', 'Quản lý lô'], ['kh', 'Khách quét mã']] },
+    'nhan-su': { name: 'Nhân sự và hợp đồng', cat: 'dich-vu', catLabel: 'Doanh nghiệp', cls: 'i-hr', mark: 'N', blurb: 'Quản lý hồ sơ giấy tờ nhân viên, cảnh báo hợp đồng sắp hết hạn và việc cần xử lý.', tabs: [['ds', 'Danh sách'], ['vc', 'Việc cần xử lý']] },
+    'san-xuat': { name: 'Sản xuất và kho nguyên liệu', cat: 'san-xuat', catLabel: 'Nhà máy', cls: 'i-prod', mark: 'X', blurb: 'Theo dõi tồn kho nguyên liệu, chạy mẻ phối trộn theo định mức công thức và xuất thành phẩm.', tabs: [['kho', 'Kho nguyên liệu'], ['tron', 'Phối trộn'], ['tp', 'Thành phẩm']] },
+    'phan-bon': { name: 'Tiệm phân bón và vật tư', cat: 'san-xuat', catLabel: 'Nông nghiệp', cls: 'i-fert', mark: 'P', blurb: 'Bán hàng theo bao, ghi sổ công nợ mùa vụ cho khách quen, thu nợ và cảnh báo hết hàng.', tabs: [['ban', 'Bán hàng'], ['no', 'Công nợ'], ['kho', 'Tồn kho']] },
+    'quan-an': { name: 'Quán ăn và cà phê', cat: 'ban-le', catLabel: 'F&B', cls: 'i-cafe', mark: 'Q', blurb: 'Gọi món theo bàn, tách phiếu bếp / pha chế theo trạng thái và thanh toán tiền mặt, QR, ví.', tabs: [['goi', 'Gọi món'], ['bep', 'Bếp / Pha chế'], ['tt', 'Thanh toán']] }
   };
+  const CATS = [
+    ['all', 'Tất cả (7)'],
+    ['ban-le', 'Bán lẻ & F&B'],
+    ['san-xuat', 'Nông nghiệp & Sản xuất'],
+    ['dich-vu', 'Dịch vụ & Nhân sự']
+  ];
   const ROUTES = ['home', 'spa', 'ban-hang', 'truy-xuat', 'nhan-su', 'san-xuat', 'phan-bon', 'quan-an', 'lien-he'];
   const RESET_TABLES = {
     'spa': ['spa_appointments', 'spa_packages'],
@@ -88,7 +163,9 @@
     'quan-an': ['cafe_tickets', 'cafe_payments']
   };
 
+  let homeCat = 'all';
   let lastInd = '';
+  let lastTier = '';
   const ST = {};
   const LOADING = {};
   let busy = false;
@@ -275,7 +352,7 @@
     }
   }
 
-  /* ---------- Renderers ---------- */
+  /* ---------- Renderers for 7 Industries ---------- */
   function spaRender(s) {
     const done = s.appts.filter(a => a.st === 2), rev = done.reduce((t, a) => t + (SERV[a.service] || 0), 0);
     let h = kpis([
@@ -540,9 +617,16 @@
   }
 
   const ACT = {
+    'home:cat': b => { homeCat = b.dataset.id; },
+    'share': b => {
+      const k = b.dataset.k || '';
+      const lbl = k && INDS[k] ? 'demo ' + INDS[k].name : 'Phòng Demo Phần Mềm';
+      copyLink(k, lbl);
+    },
+    'tier-quote': b => { lastTier = b.dataset.tier || ''; },
     tab: b => { const s = ST[b.dataset.k]; if (!s) return; s.tab = b.dataset.id; s.msg = ''; s.err = false; },
     reset: b => runDb(b.dataset.k, () => resetIndustry(b.dataset.k)),
-    quote: b => { lastInd = b.dataset.k; },
+    quote: b => { lastInd = b.dataset.k; lastTier = ''; },
 
     'spa:next': b => runDb('spa', async () => {
       const s = ST['spa'], a = s.appts.find(x => String(x.id) === b.dataset.id);
@@ -731,7 +815,7 @@
 
     copy: b => {
       const ta = $('#msgtext');
-      const done = () => { b.textContent = 'Đã sao chép'; };
+      const done = () => { b.textContent = 'Đã sao chép'; showToast('Đã sao chép nội dung gửi Zalo'); };
       const fb = () => { ta.focus(); ta.select(); b.textContent = 'Đã chọn nội dung, bấm Ctrl+C để sao chép'; };
       try { navigator.clipboard.writeText(ta.value).then(done, fb); } catch (_) { fb(); }
     }
@@ -804,6 +888,7 @@
           name, phone, industry: ind || null, company_size: size || null, note: note || null
         }), 'Lưu yêu cầu');
         saveStatus.textContent = 'Đã ghi nhận yêu cầu tư vấn của bạn vào hệ thống Supabase. Bạn cũng có thể sao chép nội dung trên để gửi trực tiếp qua Zalo.';
+        showToast('Đã gửi yêu cầu tư vấn thành công!');
       } catch (err) {
         saveStatus.textContent = 'Bạn có thể sao chép nội dung trên và dán vào cuộc trò chuyện Zalo của Trung Phan.';
       }
@@ -812,22 +897,164 @@
 
   /* ---------- Views ---------- */
   function homeView() {
-    return '<section class="hero"><span class="eyebrow">Phần mềm quản lý theo yêu cầu</span><h1>Dùng thử phần mềm cho ngành của bạn, rồi mới quyết định.</h1><p>Chọn một ngành bên dưới. Mỗi bản demo chạy trên cơ sở dữ liệu thật Supabase theo phiên riêng: bạn bấm, nhập, tải lại trang dữ liệu vẫn còn nguyên như khi dùng chính thức.</p></section>' +
-      '<div class="cards">' + Object.entries(INDS).map(([k, I]) => '<a class="card ' + I.cls + '" href="#' + k + '"><span class="mark">' + I.mark + '</span><h3>' + I.name + '</h3><p>' + I.blurb + '</p><div class="tags">' + I.tabs.map(t => '<span class="tag">' + t[1] + '</span>').join('') + '</div><span class="go">Dùng thử →</span></a>').join('') + '</div>' +
-      '<section class="block"><h2>Ba gói công nghệ, chọn theo quy mô</h2><div class="cols">' +
-      '<div class="panel"><h3>Cơ bản</h3><p>Google Sheet + Apps Script.</p><ul><li>Dùng ngay, chi phí thấp</li><li>Không cần hosting</li><li>Hợp cửa hàng nhỏ, tổ đội</li></ul></div>' +
-      '<div class="panel"><h3>Nâng cao</h3><p>Web App kết nối Google Sheet.</p><ul><li>Giao diện đẹp, phân quyền</li><li>Dùng tốt trên điện thoại</li><li>Hợp đội nhóm nhiều người</li></ul></div>' +
-      '<div class="panel"><h3>Chuyên nghiệp</h3><p>Web + Supabase / SQL, mã nguồn trên GitHub.</p><ul><li>Dữ liệu lớn, nhiều chi nhánh</li><li>Nhanh, bảo mật, mở rộng được</li><li>Bàn giao đủ tài khoản và mã nguồn</li></ul></div></div></section>' +
-      '<section class="block"><h2>Quy trình làm việc</h2><ol class="steps"><li><b>Tiếp nhận</b><span>Trao đổi nhu cầu, xem quy trình và file đang dùng. Miễn phí.</span></li><li><b>Báo giá</b><span>Thống nhất phạm vi và chi phí bằng văn bản.</span></li><li><b>Bản chạy thử</b><span>Có bản dùng thử trong vài ngày để bạn góp ý.</span></li><li><b>Bàn giao</b><span>Nhập dữ liệu cũ, hướng dẫn sử dụng, hỗ trợ sau bàn giao.</span></li></ol>' +
-      '<div><a class="btn accent" href="#lien-he">Nhận tư vấn miễn phí</a></div></section>';
+    const entries = Object.entries(INDS).filter(([, I]) => homeCat === 'all' || I.cat === homeCat);
+    const featuredKeys = ['ban-hang', 'phan-bon', 'quan-an'];
+
+    return '<section class="hero-grid">' +
+      '<div class="hero-copy">' +
+        '<span class="live-pill"><i class="pulse" aria-hidden="true"></i>7 bản demo chạy dữ liệu thật trên Supabase</span>' +
+        '<h1>Dùng thử phần mềm cho <span class="hl">ngành của bạn</span>, rồi mới quyết định.</h1>' +
+        '<p class="hero-sub">Không chỉ xem ảnh chụp — bạn bấm, nhập đơn, trừ kho, ghi nợ và tải lại trang thấy dữ liệu còn nguyên như khi dùng chính thức. Mình tùy biến lại theo đúng cách bạn đang vận hành.</p>' +
+        '<div class="hero-cta">' +
+          '<a class="btn accent lg" href="#home" data-scroll="kho-demo">Trải nghiệm 7 bản demo ' + ICON.arrow + '</a>' +
+          '<a class="btn ghost lg" href="#lien-he">Nhận tư vấn miễn phí</a>' +
+          '<button class="btn ghost lg" type="button" data-a="share" data-k="">' + ICON.share + ' Chép link phòng demo</button>' +
+        '</div>' +
+        '<div class="trust-strip">' +
+          '<div class="trust-item">' + ICON.phone + '<div><b>Mượt trên điện thoại</b><span>Chủ &amp; nhân viên dùng mọi lúc</span></div></div>' +
+          '<div class="trust-item">' + ICON.shield + '<div><b>Theo quy trình riêng</b><span>Không bắt bạn đổi thói quen</span></div></div>' +
+          '<div class="trust-item">' + ICON.code + '<div><b>Bàn giao 100%</b><span>Đủ tài khoản &amp; mã nguồn</span></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<aside class="hero-board" aria-label="Xem nhanh các phân hệ nổi bật">' +
+        '<div class="board-head"><div class="board-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="board-tag">Supabase PostgreSQL Live</span></div>' +
+        '<div class="board-stats">' +
+          '<div class="bstat"><strong>7 ngành</strong><span>Có sẵn bản chạy thử</span></div>' +
+          '<div class="bstat"><strong>100%</strong><span>Lưu DB thật theo phiên</span></div>' +
+          '<div class="bstat"><strong>0 đ</strong><span>Tư vấn &amp; xem mẫu</span></div>' +
+        '</div>' +
+        '<div class="quick-list">' +
+          featuredKeys.map(k => {
+            const I = INDS[k];
+            return '<a class="quick-row ' + I.cls + '" href="#' + k + '">' +
+              '<span class="q-ic">' + ICON[k] + '</span>' +
+              '<span class="q-txt"><b>' + I.name + '</b><span>' + I.tabs.map(t => t[1]).join(' · ') + '</span></span>' +
+              '<span class="q-go">Mở thử →</span>' +
+            '</a>';
+          }).join('') +
+        '</div>' +
+        '<div class="board-foot"><span>Mỗi khách 1 phiên riêng · F5 không mất dữ liệu</span><span>Có nút Đặt lại</span></div>' +
+      '</aside>' +
+    '</section>' +
+
+    '<section class="section" id="kho-demo">' +
+      '<div class="sec-head">' +
+        '<div class="sec-head-text">' +
+          '<span class="eyebrow">Phòng trưng bày dự án</span>' +
+          '<h2>Chọn ngành để trải nghiệm trực tiếp</h2>' +
+          '<p>Mỗi dự án đều có nút <b>Lấy link PR</b> để gửi thẳng bản demo đúng ngành cho khách qua Zalo hoặc Facebook.</p>' +
+        '</div>' +
+        '<div class="cat-bar" role="group" aria-label="Lọc theo nhóm ngành">' +
+          CATS.map(([id, lbl]) => '<button class="cat-btn" type="button" aria-pressed="' + (homeCat === id) + '" data-a="home:cat" data-id="' + id + '">' + lbl + '</button>').join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="cards">' +
+        entries.map(([k, I]) =>
+          '<article class="card ' + I.cls + '">' +
+            '<div class="card-top"><span class="mark">' + ICON[k] + '</span><span class="cat-badge">' + I.catLabel + '</span></div>' +
+            '<h3>' + I.name + '</h3>' +
+            '<p class="card-desc">' + I.blurb + '</p>' +
+            '<div class="tags">' + I.tabs.map(t => '<span class="tag">' + t[1] + '</span>').join('') + '</div>' +
+            '<div class="card-foot">' +
+              '<a class="card-open" href="#' + k + '">Dùng thử ngay ' + ICON.arrow + '</a>' +
+              '<button class="share-mini" type="button" data-a="share" data-k="' + k + '" title="Sao chép link demo ngành ' + esc(I.name) + '">' + ICON.share + ' Lấy link PR</button>' +
+            '</div>' +
+          '</article>'
+        ).join('') +
+        (homeCat === 'all'
+          ? '<article class="card card-custom">' +
+              '<div class="card-custom-body">' +
+                '<span class="eyebrow">Thiết kế theo yêu cầu riêng</span>' +
+                '<h3>Ngành của bạn đặc thù hơn hoặc cần gộp nhiều nghiệp vụ?</h3>' +
+                '<p class="card-desc">Gửi mình quy trình hoặc file Excel/sổ sách bạn đang dùng — mình tư vấn miễn phí và dựng bản chạy thử khớp đúng cách làm của bạn trước khi chốt.</p>' +
+              '</div>' +
+              '<div class="card-custom-actions">' +
+                '<a class="btn accent" href="#lien-he">Đặt làm bản demo riêng ' + ICON.arrow + '</a>' +
+                '<a class="btn ghost" href="https://zalo.me/0559559592" target="_blank" rel="noopener">' + ICON.chat + ' Nhắn Zalo 0559 559 592</a>' +
+              '</div>' +
+            '</article>'
+          : '') +
+      '</div>' +
+    '</section>' +
+
+    '<section class="section" id="goi-giai-phap">' +
+      '<div class="sec-head"><div class="sec-head-text"><span class="eyebrow">Giải pháp linh hoạt</span><h2>Ba gói công nghệ, chọn đúng theo quy mô</h2><p>Không bán thừa tính năng — chọn nền tảng tối ưu chi phí nhất cho giai đoạn hiện tại và dễ nâng cấp về sau.</p></div></div>' +
+      '<div class="tiers">' +
+        '<div class="tier">' +
+          '<span class="tier-fit">Cửa hàng nhỏ · Tổ đội</span>' +
+          '<h3>Gói Cơ bản</h3>' +
+          '<p class="tier-tech">Google Sheet + Apps Script tự động hóa.</p>' +
+          '<ul class="tier-list">' +
+            '<li>' + ICON.check + '<span>Triển khai nhanh, chi phí tối ưu nhất</span></li>' +
+            '<li>' + ICON.check + '<span>Không tốn phí thuê server/hosting hàng tháng</span></li>' +
+            '<li>' + ICON.check + '<span>Quen thuộc với người đã dùng Excel / Google Sheet</span></li>' +
+          '</ul>' +
+          '<div class="tier-foot"><a class="btn ghost" style="width:100%" href="#lien-he" data-a="tier-quote" data-tier="Gói Cơ bản (Google Sheet + Apps Script)">Tư vấn Gói Cơ bản</a></div>' +
+        '</div>' +
+        '<div class="tier">' +
+          '<span class="tier-fit">Đội nhóm 5–20 người</span>' +
+          '<h3>Gói Nâng cao</h3>' +
+          '<p class="tier-tech">Web App giao diện riêng kết nối Google Sheet.</p>' +
+          '<ul class="tier-list">' +
+            '<li>' + ICON.check + '<span>Giao diện đẹp, bấm mượt trên điện thoại &amp; máy tính</span></li>' +
+            '<li>' + ICON.check + '<span>Phân quyền nhân viên, hạn chế xóa nhầm dữ liệu</span></li>' +
+            '<li>' + ICON.check + '<span>Vẫn xuất báo cáo trực tiếp trên Google Sheet quen thuộc</span></li>' +
+          '</ul>' +
+          '<div class="tier-foot"><a class="btn ghost" style="width:100%" href="#lien-he" data-a="tier-quote" data-tier="Gói Nâng cao (Web App kết nối Google Sheet)">Tư vấn Gói Nâng cao</a></div>' +
+        '</div>' +
+        '<div class="tier featured">' +
+          '<span class="tier-badge">Khuyên dùng</span>' +
+          '<span class="tier-fit">Doanh nghiệp · Nhiều chi nhánh</span>' +
+          '<h3>Gói Chuyên nghiệp</h3>' +
+          '<p class="tier-tech">Web App + Supabase PostgreSQL, mã nguồn GitHub.</p>' +
+          '<ul class="tier-list">' +
+            '<li>' + ICON.check + '<span>Tốc độ cao, chịu tải dữ liệu lớn và nhiều người dùng đồng thời</span></li>' +
+            '<li>' + ICON.check + '<span>Bảo mật phân quyền theo từng dòng dữ liệu (RLS)</span></li>' +
+            '<li>' + ICON.check + '<span>Bàn giao trọn vẹn tài khoản, database và mã nguồn</span></li>' +
+          '</ul>' +
+          '<div class="tier-foot"><a class="btn accent" style="width:100%" href="#lien-he" data-a="tier-quote" data-tier="Gói Chuyên nghiệp (Web + Supabase / SQL + GitHub)">Tư vấn Gói Chuyên nghiệp ' + ICON.arrow + '</a></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="section" id="quy-trinh">' +
+      '<div class="sec-head"><div class="sec-head-text"><span class="eyebrow">Rõ ràng · Minh bạch</span><h2>Quy trình làm việc 4 bước</h2><p>Mọi phạm vi và chi phí đều chốt bằng văn bản trước khi làm, có bản dùng thử thực tế để góp ý.</p></div></div>' +
+      '<ol class="steps">' +
+        '<li class="step-card"><div class="step-top"><span class="step-num">01</span><span class="step-time">Miễn phí</span></div><b>Tiếp nhận nhu cầu</b><span>Trao đổi nghiệp vụ, xem file sổ sách/Excel đang dùng để hiểu đúng bài toán.</span></li>' +
+        '<li class="step-card"><div class="step-top"><span class="step-num">02</span><span class="step-time">1 ngày</span></div><b>Đề xuất &amp; báo giá</b><span>Thống nhất danh sách tính năng, lộ trình và chi phí trọn gói bằng văn bản.</span></li>' +
+        '<li class="step-card"><div class="step-top"><span class="step-num">03</span><span class="step-time">3–7 ngày</span></div><b>Dựng bản chạy thử</b><span>Gửi link dùng thử sớm để bạn và nhân viên bấm thực tế rồi tinh chỉnh.</span></li>' +
+        '<li class="step-card"><div class="step-top"><span class="step-num">04</span><span class="step-time">Đồng hành</span></div><b>Bàn giao &amp; hỗ trợ</b><span>Nhập dữ liệu cũ, hướng dẫn sử dụng, bàn giao đủ tài khoản và hỗ trợ sau bàn giao.</span></li>' +
+      '</ol>' +
+    '</section>' +
+
+    '<section class="pr-banner">' +
+      '<div class="pr-banner-copy">' +
+        '<h2>Sẵn sàng gọn nhẹ hóa việc quản lý của bạn?</h2>' +
+        '<p>Nhắn Zalo trực tiếp số <b class="num-select">0559 559 592</b> hoặc gửi yêu cầu — mình tư vấn miễn phí và gửi bản mẫu phù hợp nhất cho ngành của bạn.</p>' +
+      '</div>' +
+      '<div class="pr-banner-actions">' +
+        '<a class="btn white lg" href="https://zalo.me/0559559592" target="_blank" rel="noopener">' + ICON.chat + ' Nhắn Zalo ngay</a>' +
+        '<a class="btn white-ghost lg" href="#lien-he">Gửi yêu cầu báo giá</a>' +
+      '</div>' +
+    '</section>';
   }
 
   function demoView(k) {
     const I = INDS[k];
     const s = ST[k];
     const pillCls = 'sync-pill' + (syncState === 'syncing' ? ' syncing' : syncState === 'err' ? ' err' : '');
-    const top = '<div class="demo-top"><a class="back" href="#home">← Tất cả ngành</a><div class="titlebar"><span class="mark">' + I.mark + '</span><h1>' + I.name + '</h1><span class="badge">DEMO</span></div><div class="demo-actions"><span class="' + pillCls + '"><i class="sdot" aria-hidden="true"></i>' + esc(syncText) + '</span><button class="btn ghost sm" data-a="reset" data-k="' + k + '"' + (busy || LOADING[k] ? ' disabled' : '') + '>Đặt lại demo</button></div></div>' +
-      '<p class="note">Dữ liệu mẫu đang lưu thật trên Supabase theo phiên riêng của bạn (tải lại trang không mất). Bấm "Đặt lại demo" để khôi phục dữ liệu ban đầu.</p>';
+    const top = '<div class="demo-hero">' +
+      '<div class="demo-top">' +
+        '<a class="back" href="#home">← Tất cả ngành</a>' +
+        '<div class="titlebar"><span class="mark">' + ICON[k] + '</span><div><h1>' + I.name + '</h1></div><span class="badge">DEMO LIVE</span></div>' +
+        '<div class="demo-actions">' +
+          '<span class="' + pillCls + '"><i class="sdot" aria-hidden="true"></i>' + esc(syncText) + '</span>' +
+          '<button class="btn ghost sm" type="button" data-a="share" data-k="' + k + '">' + ICON.share + ' Lấy link PR</button>' +
+          '<button class="btn ghost sm" type="button" data-a="reset" data-k="' + k + '"' + (busy || LOADING[k] ? ' disabled' : '') + '>' + ICON.reset + ' Đặt lại demo</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="note">Dữ liệu mẫu đang lưu thật trên Supabase theo phiên riêng của bạn (tải lại trang F5 không mất). Bấm <b>Đặt lại demo</b> bất kỳ lúc nào để về dữ liệu ban đầu.</p>' +
+    '</div>';
 
     if (!s || LOADING[k]) {
       return '<div class="' + I.cls + '">' + top + '<div class="loading">Đang kết nối Supabase và tải dữ liệu ' + esc(I.name) + '...</div></div>';
@@ -838,27 +1065,52 @@
 
     return '<div class="' + I.cls + '">' + top +
       '<div class="app"><nav class="nav" aria-label="Chức năng">' + I.tabs.map(([id, l]) => '<button class="tab" aria-pressed="' + (s.tab === id) + '" data-a="tab" data-k="' + k + '" data-id="' + id + '">' + l + '</button>').join('') + '</nav><div class="main">' + MODR[k](s) + '</div></div>' +
-      '<div class="cta"><div><b>Muốn phần mềm này chạy đúng theo quy trình của bạn?</b><div class="muted">Mình làm lại theo cách bạn đang vận hành, không bắt đổi thói quen.</div></div><a class="btn" data-a="quote" data-k="' + k + '" href="#lien-he">Nhận báo giá cho ngành này</a></div></div>';
+      '<div class="cta"><div><b>Muốn phần mềm này chạy đúng theo quy trình của bạn?</b><div class="muted">Mình làm lại theo cách bạn đang vận hành, không bắt đổi thói quen.</div></div><a class="btn" data-a="quote" data-k="' + k + '" href="#lien-he">Nhận báo giá cho ngành này ' + ICON.arrow + '</a></div></div>';
   }
 
   function contactView() {
-    return '<div style="max-width:700px"><a class="back" href="#home">← Tất cả ngành</a><h1 style="font-size:30px;font-weight:800;margin:6px 0 8px">Nhận tư vấn và báo giá</h1><p class="muted" style="margin-bottom:18px">Điền vài thông tin để mình hiểu nhu cầu. Yêu cầu sẽ được lưu vào hệ thống và tạo sẵn nội dung để bạn gửi nhanh qua Zalo của Trung Phan.</p>' +
-      '<form class="form" data-form="contact"><div class="two"><label>Họ tên<input id="ct-name" name="name" required maxlength="60" autocomplete="name"></label><label>Số Zalo / điện thoại<input id="ct-phone" name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label></div>' +
-      '<div class="two"><label>Ngành<select id="ct-ind" name="ind"><option value="">Chưa rõ</option>' + Object.entries(INDS).map(([k, I]) => '<option value="' + I.name + '"' + (k === lastInd ? ' selected' : '') + '>' + I.name + '</option>').join('') + '</select></label><label>Quy mô<select id="ct-size" name="size"><option>1 đến 5 người dùng</option><option>6 đến 20 người dùng</option><option>21 đến 50 người dùng</option><option>Trên 50 người dùng</option></select></label></div>' +
-      '<label>Bạn đang gặp khó khăn gì?<textarea id="ct-note" name="note" maxlength="500" placeholder="Ví dụ: đang ghi sổ tay, muốn quản lý tồn kho và bán hàng trên điện thoại"></textarea></label><div><button class="btn accent">Gửi yêu cầu &amp; tạo nội dung Zalo</button></div></form>' +
-      '<div id="result" class="panel" style="margin-top:18px" hidden><h3>Nội dung của bạn</h3><textarea id="msgtext" readonly style="width:100%"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="copybtn" data-a="copy">Sao chép nội dung</button><a class="btn ghost" href="https://zalo.me/0559559592" target="_blank" rel="noopener">Mở Zalo của Trung Phan</a></div><p id="lead-status" style="margin-top:10px">Sau khi sao chép, dán vào cuộc trò chuyện Zalo, hoặc nhắn trực tiếp số <b style="user-select:all">0559 559 592</b>.</p></div></div>';
+    const preNote = lastTier ? 'Mình quan tâm ' + lastTier + '. ' : '';
+    return '<div style="margin-bottom:18px"><a class="back" href="#home">← Tất cả ngành</a><h1 style="font-size:clamp(26px,3.5vw,34px);font-weight:800;margin:8px 0 6px">Nhận tư vấn và báo giá</h1><p class="muted">Điền vài thông tin để mình hiểu nhu cầu. Yêu cầu được lưu vào hệ thống Supabase và tạo sẵn mẫu tin nhắn gửi nhanh qua Zalo.</p></div>' +
+      '<div class="contact-grid">' +
+        '<div class="panel">' +
+          '<form class="form" data-form="contact">' +
+            '<div class="two"><label>Họ tên<input id="ct-name" name="name" required maxlength="60" autocomplete="name" placeholder="Ví dụ: Anh Minh"></label><label>Số Zalo / điện thoại<input id="ct-phone" name="phone" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label></div>' +
+            '<div class="two"><label>Ngành<select id="ct-ind" name="ind"><option value="">Chưa rõ / Ngành khác</option>' + Object.entries(INDS).map(([k, I]) => '<option value="' + I.name + '"' + (k === lastInd ? ' selected' : '') + '>' + I.name + '</option>').join('') + '</select></label><label>Quy mô<select id="ct-size" name="size"><option>1 đến 5 người dùng</option><option>6 đến 20 người dùng</option><option>21 đến 50 người dùng</option><option>Trên 50 người dùng</option></select></label></div>' +
+            '<label>Bạn đang gặp khó khăn gì?<textarea id="ct-note" name="note" maxlength="500" placeholder="Ví dụ: đang ghi sổ tay, muốn quản lý tồn kho và bán hàng trên điện thoại">' + esc(preNote) + '</textarea></label>' +
+            '<div><button class="btn accent lg">Gửi yêu cầu &amp; tạo nội dung Zalo</button></div>' +
+          '</form>' +
+          '<div id="result" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)" hidden><h3>Nội dung gửi nhanh qua Zalo</h3><textarea id="msgtext" readonly style="width:100%;margin-top:8px"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="copybtn" data-a="copy">Sao chép nội dung</button><a class="btn ghost" href="https://zalo.me/0559559592" target="_blank" rel="noopener">' + ICON.chat + ' Mở Zalo Trung Phan</a></div><p id="lead-status" class="muted" style="margin-top:10px;font-size:13.5px"></p></div>' +
+        '</div>' +
+        '<aside class="contact-side">' +
+          '<div class="panel"><h3>Liên hệ trực tiếp</h3><p>Cần trao đổi nhanh hoặc gửi ảnh sổ sách/file Excel mẫu, bạn nhắn thẳng Zalo:</p><div class="contact-info-list"><div class="contact-info-row">' + ICON.chat + '<span>Zalo / SĐT: <b class="num-select">0559 559 592</b></span></div><div class="contact-info-row">' + ICON.check + '<span>Tư vấn &amp; dựng demo mẫu theo ngành</span></div><div class="contact-info-row">' + ICON.shield + '<span>Báo giá trọn gói rõ ràng, không phát sinh</span></div></div><div style="margin-top:14px"><a class="btn accent" style="width:100%" href="https://zalo.me/0559559592" target="_blank" rel="noopener">' + ICON.chat + ' Mở Zalo 0559 559 592</a></div></div>' +
+        '</aside>' +
+      '</div>';
   }
 
   /* ---------- Event Listeners ---------- */
   document.addEventListener('click', e => {
+    const sc = e.target.closest('[data-scroll]');
+    if (sc) {
+      e.preventDefault();
+      const targetId = sc.dataset.scroll;
+      if (route() !== 'home') {
+        location.hash = '#home';
+        setTimeout(() => { const el = document.getElementById(targetId); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60);
+      } else {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
     const b = e.target.closest('[data-a]');
     if (!b) return;
     const fn = ACT[b.dataset.a];
     if (!fn) return;
-    if (b.type === 'checkbox') return; // handled in 'change'
+    if (b.type === 'checkbox') return;
     if (b.tagName !== 'A' && b.disabled) return;
     const res = fn(b);
-    if (b.dataset.a !== 'quote' && b.dataset.a !== 'copy' && !(res && typeof res.then === 'function')) {
+    if (!['quote', 'tier-quote', 'copy', 'share'].includes(b.dataset.a) && !(res && typeof res.then === 'function')) {
       render();
     }
   });
